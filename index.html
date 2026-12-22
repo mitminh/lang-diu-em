@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Làng Dịu Êm</title>
+<meta name="claude:search" content="Trò chơi tiếng Việt cho người cao tuổi trên iPad: một ngôi làng vẽ tay có Nghé, Mèo Mướp, Gà Trống và Vịt Bầu. Có sáu trò chơi vui (đi chợ tính tiền, lật hình, ca dao, nấu ăn, tưới vườn, dàn nhạc) và phần hoạt động đầu vào do nhân viên kèm. Brain games and memory activities for seniors.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#4a2a18;--paper:#fff8e6;--red:#d8432f;--redd:#a42c1c;--sun:#ffd23f;--leaf:#2f8a3e;--sky:#5cc5e8;--wood:#b8703a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:#a8d65c;color:var(--ink);font:600 21px/1.45 "Be Vietnam Pro",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+h1,h2,.big,button{font-family:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif}
+h1,h2{margin:0;line-height:1.1;font-weight:800}h2{font-size:clamp(28px,4.4vmin,40px)}p{margin:0}
+button{font-size:25px;font-weight:700;line-height:1.15;color:var(--ink);cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:5px solid #1c5fb8;outline-offset:3px}
+svg{display:block}#sky{position:fixed;inset:0;width:100%;height:100%}
+.btn{min-height:68px;padding:10px 30px;border:4px solid var(--ink);border-radius:22px;background:#fff;box-shadow:0 6px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+.btn.go{background:var(--red);color:#fff;font-size:29px}.btn.sun{background:var(--sun)}.btn.sm{min-height:56px;padding:6px 18px;font-size:21px;border-width:3px;border-radius:18px;box-shadow:0 4px 0 var(--ink)}
+#app{position:relative;height:100%;overflow:auto;-webkit-overflow-scrolling:touch}
+.scr{min-height:100%;display:flex;flex-direction:column;animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.ch{height:100%;width:auto;overflow:visible}.bob{animation:bob 2.6s ease-in-out infinite;transform-origin:100px 230px}
+.arm{animation:wave 2.6s ease-in-out infinite;transform-origin:62px 156px}.eyes{animation:blink 4.2s infinite;transform-origin:100px 84px}
+.joy .bob{animation:joy .5s ease-in-out infinite}.talk .mouth{animation:talk .32s ease-in-out infinite alternate;transform-origin:100px 112px}
+@keyframes bob{50%{transform:scale(1.015,.98)}}@keyframes wave{50%{transform:rotate(14deg)}}@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+@keyframes joy{50%{transform:translateY(-22px) rotate(-3deg)}}@keyframes talk{to{transform:scaleY(.35)}}
+.cl{animation:cl 40s linear infinite alternate}@keyframes cl{to{transform:translateX(190px)}}
+.smoke{animation:sm 3s ease-out infinite}@keyframes sm{from{opacity:.9}to{opacity:0;transform:translate(8px,-14px)}}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}}.pop{animation:pop .4s}
+@keyframes shake{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}.shake{animation:shake .16s 3}
+#rain{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}#rain svg{position:absolute;top:-60px;width:44px;animation:fall 3.4s linear forwards}
+@keyframes fall{to{transform:translate(60px,115vh) rotate(420deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Làng */
+.home{height:100%;padding:18px clamp(16px,3vw,40px) 22px;gap:10px}
+.top{display:flex;align-items:center;gap:14px}.top h1{font-size:clamp(36px,6.4vmin,56px);color:#fff;text-shadow:0 4px 0 var(--ink),2px 0 0 var(--ink),-2px 0 0 var(--ink),0 -2px 0 var(--ink)}
+.sp{flex:1}
+.hello{display:flex;align-items:flex-end;gap:12px;height:clamp(100px,15vh,170px)}
+.bub{position:relative;align-self:center;background:var(--paper);border:4px solid var(--ink);border-radius:26px;padding:12px 22px;max-width:660px;font-size:clamp(19px,2.9vmin,25px);line-height:1.35}
+.bub::before{content:"";position:absolute;left:-17px;bottom:24px;width:26px;height:26px;background:var(--paper);border:solid var(--ink);border-width:0 0 4px 4px;transform:rotate(45deg)}
+.vil{flex:1;min-height:0;display:grid;grid-auto-rows:minmax(0,1fr);grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 18px}
+.spot{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;transition:transform .15s}
+.spot:active{transform:scale(.95)}.pl{width:100%;flex:1;min-height:0;max-height:300px;overflow:visible}
+.sign{margin-top:-4px;background:#ffe2a0;border:4px solid var(--ink);border-radius:14px;padding:5px 20px;font-size:clamp(21px,3.2vmin,29px);box-shadow:0 5px 0 var(--wood),0 5px 0 4px var(--ink)}
+.staff{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px;text-align:left}
+.gard{display:flex;height:52px;justify-content:center;margin:4px 0 -8px;pointer-events:none}.gard:empty{display:none}.gard svg{width:50px;height:50px;margin-inline:-3px;flex:none}
+/* Khung trò chơi */
+.game{height:100%;padding:12px clamp(14px,2.4vw,32px) 16px;gap:10px}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar h2{color:#fff;text-shadow:0 3px 0 var(--ink),2px 0 0 var(--ink),-2px 0 0 var(--ink),0 -2px 0 var(--ink)}
+.dots{display:flex;gap:7px}.dots i{width:20px;height:20px;border-radius:50%;border:3px solid var(--ink);background:#fff}.dots .on{background:var(--sun)}
+.say{display:flex;align-items:flex-end;gap:10px;height:clamp(96px,15vh,140px);flex:none}
+.stage{flex:1;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.board{background:var(--paper);border:5px solid var(--ink);border-radius:30px;padding:clamp(14px,2.4vmin,28px);width:100%;max-width:1060px;box-shadow:0 8px 0 rgba(74,42,24,.35)}
+.fill{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px}
+.grid{flex:1;min-height:0;display:grid;gap:clamp(8px,1.4vmin,16px);width:100%}
+.cell{background:#fff;border:4px solid var(--ink);border-radius:22px;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(17px,2.6vmin,23px);min-height:92px;transition:transform .12s,background .2s,opacity .3s}
+.cell .it{flex:1;min-height:0;width:100%;max-height:220px}.cell:active{transform:scale(.95)}.cell.sel{background:#ffe58a;box-shadow:inset 0 0 0 5px var(--red)}.cell.ok{background:#c9efb0}.cell.gone{opacity:.22;pointer-events:none}
+.row{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:center}
+.basket{display:flex;align-items:center;gap:8px;min-height:88px;padding:6px 22px;background:#d99a55;border:5px solid var(--ink);border-radius:18px 18px 44px 44px;align-self:center}
+.basket .slot{width:66px;height:66px;border:3px dashed #7a4a22;border-radius:16px;display:grid;place-items:center}.basket .it{width:60px;height:60px}
+.stall{background:repeating-linear-gradient(90deg,#e5533d 0 70px,#fff6e2 70px 140px);height:34px;border:4px solid var(--ink);border-radius:14px 14px 22px 22px;margin:-6px -6px 0}
+.fly{position:fixed;z-index:8;pointer-events:none}
+.card{perspective:900px;background:none;border:0;padding:0;min-height:80px}.card>span{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .45s}.card.up>span{transform:rotateY(180deg)}
+.card b{position:absolute;inset:0;border:4px solid var(--ink);border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;font-size:clamp(15px,2.4vmin,21px);background:#d8432f}
+.card b .it{flex:1;min-height:0;width:100%}.card b:last-child{background:#fff;transform:rotateY(180deg)}.card b:first-child::after{content:"";position:absolute;inset:9px;border:3px dashed #ffd9a0;border-radius:12px}.card b:first-child .it{max-width:56%}.card.done b:last-child{background:#c9efb0}
+.verse{font-family:"Baloo 2","Be Vietnam Pro";font-size:clamp(30px,5.4vmin,48px);line-height:1.2;text-align:center;font-weight:700}.verse em{font-style:normal;color:var(--redd)}
+.opts{display:grid;gap:14px;width:100%}.opts .btn{width:100%;font-size:clamp(24px,3.8vmin,33px)}.btn.ok{background:#bfe99f}.btn.sel{background:#ffe58a;box-shadow:inset 0 0 0 5px var(--red)}
+.pot{width:min(300px,38vw);max-height:30vh;overflow:visible}.steam{animation:sm 2.4s ease-out infinite}
+.bed{background:none;border:0;padding:0;min-height:96px;transition:transform .15s}.bed svg{width:100%;height:100%;max-height:270px;overflow:visible}.bed .hd{transition:transform .5s;transform-origin:60px 76px}.bed.wilt .hd{transform:rotate(68deg)}.bed.wilt .hue{filter:saturate(.62) brightness(.82)}.bed .drop{opacity:0}.bed.wet .drop{animation:wet .7s ease-in}@keyframes wet{0%{opacity:1;transform:translateY(-26px)}100%{opacity:0;transform:translateY(30px)}}
+.soil{background:#8a5a34;border:5px solid var(--ink);border-radius:30px;padding:16px;width:100%;max-width:1060px}
+.band{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;width:100%;max-width:1060px;min-height:0}
+.mus{border:5px solid var(--ink);border-radius:28px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;transition:transform .15s,filter .15s}.mus .ch{flex:1;min-height:0;width:100%}.mus.hit{transform:translateY(-20px) scale(1.04);filter:brightness(1.25)}
+.end{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}.crew{display:flex;justify-content:center;height:min(28vh,230px)}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;width:100%}.lv .cell{min-height:190px;font-size:22px;gap:4px}.lv .big{font-size:33px;font-weight:800}.lv small{font-size:18px;font-weight:600}.lv .it{max-height:100px}
+.tag{background:var(--sun);border:3px solid var(--ink);border-radius:12px;padding:1px 12px;font-size:clamp(19px,2.9vmin,26px);white-space:nowrap}
+.bill{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:center;align-items:center}.have{display:flex;flex-direction:column;align-items:center;gap:8px}.list{flex:1 1 280px;max-width:500px}.list p{display:flex;align-items:center;gap:14px;font-size:clamp(20px,3.2vmin,28px);padding:3px 0;border-bottom:3px dashed #d9bd8a}.list p[hidden]{display:none}.list span{flex:1}.list .it{width:60px;height:60px;flex:none}#sum{border:0;color:var(--redd);font-weight:700}
+/* Đầu vào */
+.note{background:#e2f2ff;border:3px dashed #2f6ea8;border-radius:18px;padding:10px 18px;font-size:18px;color:#163f66;width:100%;max-width:1060px}
+input{font:600 22px "Be Vietnam Pro",sans-serif;color:var(--ink);background:#fff;border:4px solid var(--ink);border-radius:16px;padding:12px 16px;width:100%;max-width:440px;user-select:text;-webkit-user-select:text}
+.res{display:grid;grid-template-columns:minmax(150px,1.1fr) 2.4fr auto;gap:13px 16px;align-items:center;font-size:20px}.res .tr{height:30px;background:#ead9b8;border-radius:15px;overflow:hidden}.res .tr i{display:block;height:100%;background:var(--leaf);border-radius:15px}
+#trace{width:100%;touch-action:none;flex:1;min-height:0}
+dialog{border:5px solid var(--ink);border-radius:30px;background:var(--paper);color:var(--ink);padding:26px;width:min(600px,92vw)}dialog::backdrop{background:rgba(40,22,10,.55)}dialog .ln{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}dialog .ln span{flex:1 1 150px}
+@media(max-width:820px) and (orientation:portrait),(max-width:640px){.vil{grid-template-columns:repeat(2,minmax(0,1fr));}.pl{max-height:210px}.bar .dots{order:5}}
+@media(max-width:560px){body{font-size:18px}.btn{padding:8px 16px;font-size:21px}.sign{padding:4px 10px;font-size:19px}.top .btn{padding:6px 12px}.lv{gap:8px}.lv .big{font-size:25px}.lv small{font-size:15px}.res{grid-template-columns:minmax(0,1fr) auto}.res .tr{grid-column:1/-1;grid-row:auto;order:0}.basket .slot{width:46px;height:46px}.basket .it{width:42px;height:42px}.band{grid-template-columns:repeat(2,minmax(0,1fr))}.bub{padding:9px 14px;font-size:17px}}
+@media(max-height:640px),(max-width:560px){.home{height:auto}.pl{min-height:110px}.fill{flex:none}.stage>.btn{flex:none}.cell .it{min-height:64px}.mus{min-height:210px}#trace{min-height:230px}.game{height:auto;min-height:100%}.stage{flex:none}.grid{grid-auto-rows:minmax(118px,auto)!important}.card{min-height:120px}}
+</style></head><body>
+<div id="bg"></div><main id="app"></main><div id="rain" aria-hidden="true"></div><dialog id="dlg"></dialog>
+<script src="art.js"></script><script src="game.js"></script>
+</body></html>
